@@ -1,3 +1,8 @@
+0.2.3
+-----
+
+Various improvements and fixes
+
 0.2.2
 -----
 
