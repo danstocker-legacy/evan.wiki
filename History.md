@@ -1,3 +1,22 @@
+0.2.5
+-----
+
+Breaking changes:
+
+- Refactors initialization of `Evented` trait.
+    - `.initEvented()` is replaced by `.init()`, according to standard Troop trait rules.
+    - Adds `.setEventSpace()` and `.setEventPath()`, methods applicable both statically and on the instance level.
+
+Other changes:
+
+- Fixes event delegation when delegate path is a query.
+- Various documentation improvements.
+
+0.2.4
+-----
+
+Updates dependencies. Identical to 0.2.3 in all other regards.
+
 0.2.3
 -----
 
