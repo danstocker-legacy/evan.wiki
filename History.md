@@ -1,3 +1,22 @@
+0.3.0
+-----
+
+Breaking changes:
+
+- Swaps `Event` constructor arguments. Was `Event.create(eventSpace, eventName)`, now `Event.create(eventName, eventSpace)`. This way surrogates to subclasses tied to specific event spaces can be maintained more efficiently.
+- Renames `Event.data` to `Event.payload`.
+- Removes `Evented.init()` altogether. Use methods `Evented.setEventSpace()` and `Evented.setEventPath()` instead. They work both on class and instance level.
+
+Other changes:
+
+- Adds `originalEvent` property to `Event`.
+- Adds default event prevention to `Event`.
+- Adds `handled` flag to `Event`.
+- Adds global `e$` alias for `evan`.
+- `Event.reset()` is made overridable for convenience.
+- Adds method to query chain of original events.
+- Introduces shared global event space instance: `e$.eventSpace`.
+
 0.2.5
 -----
 
