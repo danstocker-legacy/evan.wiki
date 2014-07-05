@@ -1,3 +1,14 @@
+0.4.0
+-----
+
+Breaking changes:
+
+- Removes resetting of events after bubbling. This way original events and payload will be accessible on events on original events that have been already processed. It is important though to release event references in application code, so that all related (original) events and payloads could be garbage collected.
+
+Other changes:
+
+- Adds `nextOriginalEvent` and `nextPayload` properties to `Evented`, as well as setters and clear methods for them. These properties, when set, will be used when triggering events on the evented class or instance.
+
 0.3.0
 -----
 

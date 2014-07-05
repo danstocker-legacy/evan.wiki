@@ -1,12 +1,9 @@
 [[History]]
 
+[Reference](http://danstocker.github.io/evan/)
+
 Download
 --------
 
-- [evan-0.3.0.js](https://dl.dropboxusercontent.com/u/9258903/JavaScript/evan-0.3.0.js)
-- [evan-0.3.0-min.js](https://dl.dropboxusercontent.com/u/9258903/JavaScript/evan-0.3.0-min.js)
-
-Reference
---------
-
-An auto-generated reference will soon be added.
+- [evan-0.4.0.js](https://dl.dropboxusercontent.com/u/9258903/JavaScript/evan-0.4.0.js)
+- [evan-0.4.0-min.js](https://dl.dropboxusercontent.com/u/9258903/JavaScript/evan-0.4.0-min.js)
