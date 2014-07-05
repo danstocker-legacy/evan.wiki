@@ -1,3 +1,8 @@
+0.4.1
+-----
+
+Adds `Evented.spawnEvent()`, which automatically sets `payload` and `originalEvent` on the spawned event to the values stored in `nextPayload` and `nextOriginalEvent` properties of the evented instance.
+
 0.4.0
 -----
 

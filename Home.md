@@ -5,5 +5,5 @@
 Download
 --------
 
-- [evan-0.4.0.js](https://dl.dropboxusercontent.com/u/9258903/JavaScript/evan-0.4.0.js)
-- [evan-0.4.0-min.js](https://dl.dropboxusercontent.com/u/9258903/JavaScript/evan-0.4.0-min.js)
+- [evan-0.4.1.js](https://dl.dropboxusercontent.com/u/9258903/JavaScript/evan-0.4.1.js)
+- [evan-0.4.1-min.js](https://dl.dropboxusercontent.com/u/9258903/JavaScript/evan-0.4.1-min.js)
