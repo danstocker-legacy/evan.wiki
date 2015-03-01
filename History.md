@@ -1,3 +1,62 @@
+0.6.0
+-----
+
+Improves managing original events and payloads. Before 0.6.0 the whole concept of original events and payloads were pretty fragile. Subsequent "Next original events" and "next payloads" could easily and unintentionally overwrite or clear each other, and, you also had to set next original events and next payloads on each affected event space individually. The latter meant that you had to know which event spaces the internals of each event handler would affect. This made things difficult to follow.
+
+From 0.6.0 on, next original events and payloads are kept in a global stack, so setting these values will affect *all* current and future event space instances, without the risk of losing or overwriting any of them. You still need to make sure to unset each next original event or payload you set.
+
+    onEvent: function (event) {
+        evan.eventPropertyStack.pushOriginalEvent(event);
+        // do stuff
+        // no need to worry about invoking subsequent calls to .pushOriginalEvent() or .popOriginalEvent()
+        evan.eventPropertyStack.popOriginalEvent();
+    }
+
+Breaking changes:
+
+Changes the API of original events and payloads.
+
+- `Evented` and `EventSpace` no longer have the `.setNextOriginalEvent()` and `.setNextPayload()`.
+- Introduces `evan.EventSpaceCollection`, which now has the methods
+    - `.pushOriginalEvent()`, `.popOriginalEvent()`, & `.getNextOriginalEvent()`
+    - `.pushPayload()`, `.popPayload()`, & `.getNextPayload()`
+
+**Migration**:
+
+Replace any usage of:
+    - `.setNextOriginalEvent` with `evan.eventPropertyStack.pushOriginalEvent()`
+    - `.clearNextOriginalEvent` with `evan.eventPropertyStack.popOriginalEvent()`
+    - `.setNextPayload` with `evan.eventPropertyStack.pushPayload()`
+    - `.clearNextPayload` with `evan.eventPropertyStack.popPayload()`
+    - `.nextOriginalEvent` with `evan.eventPropertyStack.getNextOriginalEvent()`
+    - `.nextPayload` with `evan.eventPropertyStack.getNextPayload()`
+
+Other changes:
+
+- Re-subscribes `Evented` instances when changing its `.eventPath` via `.setEventPath()`, so that the new subscriptions will be bound to the new event path.
+
+0.5.0
+-----
+
+Refactors event sunscription and unsubscription for performance gain.
+
+(Potentially) Breaking change:
+
+Can't unsubscribe from single event on multiple paths anymore.
+
+**Migration:**
+
+Make sure you always specify
+
+- both `eventName` and `eventPath` arguments when passing `handler`
+- `eventName` argument when passing `eventPath`
+
+
+0.4.2 - 0.4.5
+-------------
+
+Various fixes and improvements
+
 0.4.1
 -----
 
