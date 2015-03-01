@@ -17,7 +17,7 @@ Breaking changes:
 Changes the API of original events and payloads.
 
 - `Evented` and `EventSpace` no longer have the `.setNextOriginalEvent()` and `.setNextPayload()`.
-- Introduces `evan.EventSpaceCollection`, which now has the methods
+- Introduces `evan.EventPropertyStack`, which now has the methods
     - `.pushOriginalEvent()`, `.popOriginalEvent()`, & `.getNextOriginalEvent()`
     - `.pushPayload()`, `.popPayload()`, & `.getNextPayload()`
 
