@@ -25,12 +25,12 @@ Changes the API of original events and payloads.
 
 Replace any usage of:
 
-    - `.setNextOriginalEvent` with `evan.eventPropertyStack.pushOriginalEvent()`
-    - `.clearNextOriginalEvent` with `evan.eventPropertyStack.popOriginalEvent()`
-    - `.setNextPayload` with `evan.eventPropertyStack.pushPayload()`
-    - `.clearNextPayload` with `evan.eventPropertyStack.popPayload()`
-    - `.nextOriginalEvent` with `evan.eventPropertyStack.getNextOriginalEvent()`
-    - `.nextPayload` with `evan.eventPropertyStack.getNextPayload()`
+- `.setNextOriginalEvent` with `evan.eventPropertyStack.pushOriginalEvent()`
+- `.clearNextOriginalEvent` with `evan.eventPropertyStack.popOriginalEvent()`
+- `.setNextPayload` with `evan.eventPropertyStack.pushPayload()`
+- `.clearNextPayload` with `evan.eventPropertyStack.popPayload()`
+- `.nextOriginalEvent` with `evan.eventPropertyStack.getNextOriginalEvent()`
+- `.nextPayload` with `evan.eventPropertyStack.getNextPayload()`
 
 Other changes:
 
