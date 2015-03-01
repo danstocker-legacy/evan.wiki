@@ -24,6 +24,7 @@ Changes the API of original events and payloads.
 **Migration**:
 
 Replace any usage of:
+
     - `.setNextOriginalEvent` with `evan.eventPropertyStack.pushOriginalEvent()`
     - `.clearNextOriginalEvent` with `evan.eventPropertyStack.popOriginalEvent()`
     - `.setNextPayload` with `evan.eventPropertyStack.pushPayload()`
