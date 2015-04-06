@@ -1,3 +1,89 @@
+0.7.0
+-----
+
+Refactors original events and payloads, bringing invasive, breaking changes. If your application is not relying on either original events nor custom event payloads, skip to the general migration notes.
+
+Breaking changes:
+
+- Changes `Event.payload` into an object. This change replaces `Event.setPayload()` with
+    - `Event.setPayloadItem()`, and
+    - `Event.setPayloadItems()`
+- Removes `payload` argument from
+    - `Event.triggerSync()`
+    - `Event.broadcastSync()`
+    - `Evented.triggerSync()`
+    - `Evented.broadcastSync()`
+    - `Evented.spawnEvent()`
+    - `EventSpace.spawnEvent()`
+- Replaces `EventPropertyStack` and `eventPropertyStack` with these classes and library globals:
+    - `EventStack`
+    - `originalEventStack`
+    - `PayloadStore`
+    - `nextPayloadStore`
+    - `pushOriginalEvent()`
+    - `setNextPayloadItem()`
+    - `setNextPayloadItems()`
+    - `deleteNextPayloadItem()`
+    - `deleteNextPayloadItems()`
+- Removes `eventSpaceRegistry`
+
+Other changes:
+
+- Sets `targetPath` and `currentPath` when spawning an event on an `Evented`.
+- Allows `Event.broadcastSync()` to be called without argument, in which case the event will be triggered on the path stored in its `currentPath` property.
+- Introduces three interfaces (documentation only) to formalize shared class behavior:
+    - `evan.EventSpawner`
+    - `evan.EventSource`
+    - `evan.EventTarget`
+- Introduces the utility classes `Link`, `ValueLink`, and `OpenChain` for dealing with original events.
+
+### General migration notes
+
+This version gets rid of the notion of singular event payload. Wherever you set a payload, make sure you give it a name.
+
+Also, queued payloads, unlike original events are now specific to their respective event name.
+
+#### Setting payload on events
+
+Pass payload to events triggered on `Evented` instances like this. Instead of calling `evented.triggerSync(eventName)`,
+
+    evented
+        .spawnEvent(eventName)
+        .setPayloadItems({
+            payloadName: payloadValue
+        })
+        .triggerSync();
+
+#### Setting payload on eventual events
+
+Pass payload to events triggered eventually by the next operation (like setting a node in a [flock](https://github.com/danstocker/flock) datastore) as:
+
+    evan.setNextPayloadItems(eventName, {
+        payloadName: payloadValue
+    });
+    stuffThatWillTrigger();
+    evan.deleteNextPayloadItems(eventName, 'payloadName');
+
+### Migrating from 0.6.0
+
+Replace all occurrences of:
+
+- `evan.eventPropertyStack.pushOriginalEvent()` with `var link = evan.pushOriginalEvent()`
+- `evan.eventPropertyStack.popOriginalEvent()` with `link.unLink()`
+- `evan.eventPropertyStack.pushPayload()` with `evan.setNextPayloadItem()` or `evan.setNextPayloadItems()`
+- `evan.eventPropertyStack.popPayload()` with `evan.deleteNextPayloadItem()` or `evan.deleteNextPayloadItems()`
+
+### Migrating from 0.5.0
+
+Replace all calls to:
+
+- `EventSpawner.setNextOriginalEvent()` with `var link = evan.pushOriginalEvent()`
+- `EventSpawner.clearNextOriginalEvent()` with `link.unLink()`
+- `EventSpawner.setNextPayload()` with `evan.setNextPayloadItem()` or `evan.setNextPayloadItems()`
+- `EventSpawner.clearNextPayload()` with `evan.deleteNextOriginalItem()` or `evan.deleteNextOriginalItems()`
+- `EventSpawner.nextOriginalEvent` with `evan.originalEventStack.getLastEvent()`
+- `EventSpawner.nextPayload` with `eventSpace.nextPayload`
+
 0.6.0
 -----
 
