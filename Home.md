@@ -1,5 +1,7 @@
 [[History]]
 
+[[Manual]]
+
 [Reference](http://danstocker.github.io/evan/)
 
 Download
