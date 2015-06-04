@@ -1,3 +1,35 @@
+## 0.7.7
+
+- Adds `parentChain` property to `Link` instances.
+- Moves `.unLink()` from `ValueLink` to `Link`.
+- Restricts link addition to unconnected links. Links already connected won't be accepted by `.addAfter()` & `.addBefore()`.
+- Various improvements and fixes
+
+## 0.7.6
+
+Improves event bubbling robustness.
+
+## 0.7.5
+
+Fixes setting `sender` in `Evented`, so that the `sender` property is set on spawning the event not triggering / broadcasting.
+
+## 0.7.4
+
+Various improvements
+
+## 0.7.3
+
+Upgrades to `sntls` 0.20.x
+
+## 0.7.2
+
+Adds `sender` property to events triggered on `Evented` instances or classes.
+
+## 0.7.1
+
+- Adds documentation
+- Various fixes
+
 0.7.0
 -----
 
